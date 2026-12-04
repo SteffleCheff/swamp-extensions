@@ -1,0 +1,19 @@
+manifestVersion: 1
+name: "@steff/outlook-mail"
+version: "2026.12.04.1"
+description: "Read-only access to a personal Outlook.com / Hotmail mailbox through Microsoft Graph. signIn uses the device code flow and keeps the refresh token in a swamp vault; listMessages stores inbox headers (no bodies); getMessage stores one message as plain text."
+license: MIT
+repository: "https://github.com/SteffleCheff/swamp-extensions"
+paths:
+  base: manifest
+additionalFiles:
+  - README.md
+  - LICENSE
+behaviors:
+  - extensions/behaviors/outlook_mail.ts
+platforms: []
+labels:
+  - outlook
+  - hotmail
+  - email
+  - microsoft-graph
