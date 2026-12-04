@@ -242,7 +242,10 @@ export const behavior = {
 
     getMessage: {
       description: "Get one message with its body as plain text",
-      arguments: z.object({ id: z.string().min(1) }),
+      arguments: z.object({
+        // Graph message IDs use these characters only; this also blocks "..".
+        id: z.string().regex(/^[A-Za-z0-9_=-]+$/),
+      }),
       execute: async (args: { id: string }, context: Context) => {
         const token = await getAccessToken(context);
         const m: GraphMessage = await graphGet(

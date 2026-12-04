@@ -67,3 +67,7 @@ Deno.test("methods fail clearly before signIn", async () => {
     "Run the signIn method first",
   );
 });
+
+Deno.test("getMessage rejects an id that is not a Graph message id", () => {
+  assertEquals(behavior.methods.getMessage.arguments.safeParse({ id: ".." }).success, false);
+});
