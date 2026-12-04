@@ -36,7 +36,7 @@ Deno.test("listMessages rotates the refresh token and flattens headers", async (
       storedResources: { session: { refreshToken: "old", updatedAt: "2026-12-01T00:00:00Z" } },
     });
     await behavior.methods.listMessages.execute(
-      { top: 5, unreadOnly: true, before: "2026-11-01T00:00:00Z" },
+      { folder: "junkemail", top: 5, unreadOnly: true, before: "2026-11-01T00:00:00Z" },
       context as never,
     );
 
@@ -51,6 +51,7 @@ Deno.test("listMessages rotates the refresh token and flattens headers", async (
       preview: "Hello",
     }]);
     const graphUrl = decodeURIComponent(fetchStub.calls[1]).replaceAll("+", " ");
+    assertEquals(graphUrl.includes("/me/mailFolders/junkemail/messages?"), true);
     assertEquals(graphUrl.includes("and isRead eq false"), true);
     assertEquals(graphUrl.includes("and receivedDateTime lt 2026-11-01T00:00:00Z"), true);
   } finally {
