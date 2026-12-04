@@ -1,0 +1,21 @@
+manifestVersion: 1
+name: "@steff/ios-simulator-screens"
+version: "2026.12.04.1"
+description: >-
+  Screenshots of an iOS app on simulators: one launch per screen, each with
+  its own launch arguments, on each device you list. Checks each simulator's
+  orientation and sets its appearance. Needs macOS with Xcode.
+license: MIT
+repository: "https://github.com/SteffleCheff/swamp-extensions"
+behaviors:
+  - ios_simulator_screens.ts
+platforms:
+  - darwin-aarch64
+  - darwin-x86_64
+labels:
+  - ios
+  - xcode
+  - screenshots
+additionalFiles:
+  - README.md
+  - LICENSE
