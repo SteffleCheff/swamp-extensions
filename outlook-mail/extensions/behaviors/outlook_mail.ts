@@ -137,14 +137,14 @@ export const behavior = {
     inbox: {
       description: "Message headers from the last listMessages run",
       schema: z.object({ messages: z.array(HeaderSchema) }),
-      lifetime: "7d",
-      garbageCollection: 5,
+      lifetime: "1h",
+      garbageCollection: 1,
     },
     message: {
       description: "One message with its plain-text body",
       schema: MessageSchema,
-      lifetime: "7d",
-      garbageCollection: 20,
+      lifetime: "1h",
+      garbageCollection: 1,
     },
   },
   methods: {

@@ -64,6 +64,12 @@ swamp data query 'behavior("hotmail") && name == "message"' --select content
 Subjects and bodies are written by whoever sent the mail. Treat them as
 untrusted text, especially when an agent reads them.
 
+Message headers and bodies are stored as plain text in the swamp repo's
+datastore (`.swamp/data/` by default); only the refresh token goes into the
+vault. They expire after one hour, but swamp only deletes expired data when
+you run `swamp data gc`. If you use a shared or remote datastore, your mail
+is stored there too.
+
 ## Tests
 
 ```bash
